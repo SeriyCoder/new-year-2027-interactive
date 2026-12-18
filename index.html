@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Новый год 2027 — викторина</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="data.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header class="site-header">
+        <h1>Новый год 2027</h1>
+        <p>Интерактивная викторина</p>
+      </header>
+
+      <section id="round-selector" class="screen" aria-labelledby="rounds-heading">
+        <h2 id="rounds-heading" tabindex="-1">Выберите раунд</h2>
+        <ol id="round-list" class="round-list"></ol>
+      </section>
+
+      <section id="question-screen" class="screen question-screen" aria-labelledby="question-prompt" hidden>
+        <div id="background-music-controls" class="background-music-controls" hidden>
+          <span id="background-music-time" class="background-music-time" aria-hidden="true">0:00 / 0:00</span>
+          <input id="background-music-seek" class="background-music-seek" type="range" min="0" max="0" step="1" value="0" aria-label="Перемотка фоновой музыки" disabled>
+          <button id="background-music-button" class="background-music-toggle" type="button" aria-label="Выключить фоновую музыку" title="Выключить фоновую музыку" data-muted="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path class="speaker" d="M4 9h4l5-4v14l-5-4H4z"></path>
+              <path class="sound-waves" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"></path>
+              <path class="mute-cross" d="M16 9l6 6M22 9l-6 6"></path>
+            </svg>
+          </button>
+        </div>
+        <p id="round-label" class="round-label"></p>
+        <h2 id="question-prompt" class="question-prompt" tabindex="-1" aria-live="polite"></h2>
+        <div class="question-info-row">
+          <p id="question-counter" class="question-counter" aria-live="polite"></p>
+          <section id="question-timer-panel" class="question-timer" aria-label="Таймер вопроса">
+            <p id="question-timer" class="question-timer-display" role="timer" aria-label="Осталось времени">0:40</p>
+            <div class="timer-controls">
+              <button id="timer-start-button" type="button">Старт таймера</button>
+              <button id="timer-reset-button" type="button">Сброс таймера</button>
+              <label class="timer-duration">Время
+                <select id="timer-duration">
+                  <option value="10">10 с</option>
+                  <option value="15">15 с</option>
+                  <option value="20">20 с</option>
+                  <option value="25">25 с</option>
+                  <option value="30">30 с</option>
+                  <option value="35">35 с</option>
+                  <option value="40" selected>40 с</option>
+                  <option value="45">45 с</option>
+                  <option value="50">50 с</option>
+                  <option value="55">55 с</option>
+                  <option value="60">60 с</option>
+                </select>
+              </label>
+            </div>
+            <p id="question-timer-status" class="status-message timer-status" role="status" hidden></p>
+          </section>
+        </div>
+
+        <section class="media-region" aria-label="Материалы вопроса">
+          <div id="question-image-frame" class="question-image-frame" hidden>
+            <img id="question-image" alt="" hidden>
+            <div id="reveal-tiles" class="reveal-tiles" aria-hidden="true" hidden>
+              <span class="reveal-tile"></span>
+              <span class="reveal-tile"></span>
+              <span class="reveal-tile"></span>
+              <span class="reveal-tile"></span>
+              <span class="reveal-tile"></span>
+              <span class="reveal-tile"></span>
+              <span class="reveal-tile"></span>
+              <span class="reveal-tile"></span>
+              <span class="reveal-tile"></span>
+              <span class="reveal-tile"></span>
+            </div>
+          </div>
+          <audio id="question-audio" controls preload="metadata" hidden></audio>
+          <button id="replay-audio-button" class="media-action" type="button" hidden>Повторить</button>
+          <a id="original-link" class="media-action" target="_blank" rel="noopener noreferrer" title="Откроется в новой вкладке или окне. Нужен интернет." hidden>Оригинал на YouTube</a>
+          <video id="question-video" controls preload="metadata" hidden></video>
+          <button id="replay-video-button" class="media-action" type="button" hidden>Повторить</button>
+          <section id="media-fallback" class="media-fallback" role="alert" hidden>
+            <p class="media-fallback-title">Файл отсутствует или не поддерживается.</p>
+            <p><strong>Путь:</strong> <span id="media-fallback-path"></span></p>
+            <p><strong>Описание:</strong> <span id="media-fallback-description"></span></p>
+          </section>
+          <audio id="background-music" preload="none" hidden></audio>
+          <p id="background-music-status" class="status-message" role="status" hidden></p>
+        </section>
+
+        <section id="hint-panel" class="reveal-panel" aria-labelledby="hint-heading" hidden>
+          <h3 id="hint-heading">Подсказка</h3>
+          <p id="hint-text"></p>
+        </section>
+        <section id="answer-panel" class="reveal-panel answer-panel" aria-labelledby="answer-heading" hidden>
+          <h3 id="answer-heading">Ответ</h3>
+          <p id="answer-text"></p>
+        </section>
+
+        <nav class="question-controls" aria-label="Управление вопросом">
+          <div class="navigation-controls">
+            <button id="return-button" type="button">Назад к раундам</button>
+            <button id="previous-button" type="button">Предыдущий вопрос</button>
+            <button id="next-button" type="button">Следующий вопрос</button>
+          </div>
+          <div class="reveal-controls">
+            <button id="hint-button" type="button" aria-controls="hint-panel" aria-expanded="false">Подсказка</button>
+            <button id="answer-button" type="button" aria-controls="answer-panel" aria-expanded="false">Ответ</button>
+            <button id="fullscreen-button" type="button">Полноэкранный режим</button>
+          </div>
+        </nav>
+        <p id="fullscreen-guidance" class="status-message" role="status" hidden></p>
+      </section>
+    </main>
+  </body>
+</html>
