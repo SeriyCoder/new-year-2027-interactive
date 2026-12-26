@@ -1,0 +1,58 @@
+Сводка: Медиа-база Новогодний квиз 2027			
+			
+Раздел / Раунд	План файлов	Найдено ссылок	Статус готовности
+Раунд 2 (Аудио - r2)	26	26	Готово (26/26)
+Раунд 4 (Видео - r4)	12	12	Готово (12/12)
+Итого по медиа-базе	38	38	Все материалы найдены
+			
+Блок	Статус проверки	Что проверить вручную	Затронутые файлы
+Раунд 2 (Аудио - r2)	Найдено 26 из 26 реальных роликов/аудио на YouTube (официальные клипы, VEVO/Topic и Гостелерадиофонд/Союзмультфильм).	Для песен с клиповым вступлением послушать первые 5–7 секунд перед нарезкой и при необходимости сдвинуть старт.	03.mp3, 07.mp3, 09.mp3, 11.mp3, 13.mp3, 15.mp3
+Раунд 4 (Видео - r4)	Найдено 12 из 12 реальных роликов на YouTube.	Для сцен «Один дома» и «Гринч» найдены англоязычные ролики — если нужна русская озвучка, перепроверить вручную. Для длинных сцен зафиксировать точную секунду старта при нарезке 10–15 сек.	01.mp4, 06.mp4 (озвучка); 01, 03, 04, 05, 06, 07, 08, 09 (таймкод)
+Общий итог	База полностью укомплектована и готова к нарезке.	Проверить баланс громкости (особенно фоновый джаз bg.mp3) и наличие звука для сцен с пометкой «Звук ОБЯЗАТЕЛЕН».	Все 38 файлов
+
+Раунд 2 (Аудио - r2)					
+					
+Имя файла	Название и исполнитель / фильм	Прямая ссылка на YouTube	Точный таймкод старта и конца	Альтернативный запрос для поиска	Комментарий для ведущего (нужен ли звук в сцене)
+01.mp3	Mariah Carey — All I Want for Christmas Is You	https://www.youtube.com/watch?v=yXQViqx6GMY	0:00–0:07	Mariah Carey All I Want for Christmas Is You Official Audio	Классическое вступление с колокольчиками; проверь, нет ли тишины в первых 1–2 сек клипа (альтернатива: Make My Wish Come True Edition https://www.youtube.com/watch?v=aAkMkVFwAoo)
+02.mp3	Harry Potter — Hedwig's Theme (John Williams)	https://www.youtube.com/watch?v=wtHra9tFISY	0:00–0:07	John Williams Hedwig's Theme Harry Potter OST	Официальное аудио OST (John Williams - Topic), челеста узнаётся с первых секунд
+03.mp3	Smash Mouth — All Star	https://www.youtube.com/watch?v=L_jWHffIx5E	0:00–0:07	Smash Mouth All Star Shrek soundtrack	Внимание: официальный клип может иметь короткое вступление; для чистого старта «Somebody once told me...» лучше перепроверить начало
+04.mp3	Home Alone — Somewhere in My Memory (John Williams)	https://www.youtube.com/watch?v=N0NCpe9O1RU	0:00–0:07	John Williams Somewhere in My Memory Home Alone OST	Официальный канал SonySoundtracksVEVO (1:05, версия хор+оркестр); полная Main Title: https://www.youtube.com/watch?v=rQ0r-R0M0ZA
+05.mp3	Три белых коня (из к/ф «Чародеи», 1982)	https://www.youtube.com/watch?v=OREzZ4_iGJg	0:00–0:07	Лариса Долина Три белых коня Чародеи OST	Студийное аудио (Евгений Крылатов - Topic); видеофрагмент из фильма (Гостелерадиофонд): https://www.youtube.com/watch?v=Scp3d1nGwxA
+06.mp3	Star Wars — The Imperial March (John Williams)	https://www.youtube.com/watch?v=u7HF4JG1pOg	0:00–0:07	John Williams Imperial March Darth Vader Theme audio	Официальное аудио JohnWilliamsVEVO; культовый марш стартует сразу
+07.mp3	Дискотека Авария — Новогодняя	https://www.youtube.com/watch?v=xviBEvbxgZ0	0:00–0:07	Дискотека Авария Новогодняя 1999 аудио	Официальный клип 1999 HQ; проверь первые секунды на наличие разговорной паузы/интро клипа
+08.mp3	Netta Barzilai — Toy	https://www.youtube.com/watch?v=CziHrYYSyPc	0:00–0:07	Netta Toy studio audio Eurovision 2018	Официальный клип Eurovision; старт с фирменного битбокса и «I'm not your toy»
+09.mp3	Europe — The Final Countdown	https://www.youtube.com/watch?v=9jK-NcRmVcw	0:00–0:07	Europe The Final Countdown audio remastered	Официальный клип EuropeVEVO; вступление на синтезаторе сразу узнаваемо (при необходимости сдвинь на 0:02–0:09)
+10.mp3	Survivor — Eye of the Tiger	https://www.youtube.com/watch?v=btPJPFnesV4	0:00–0:07	Survivor Eye of the Tiger Rocky III OST audio	Официальное HD-видео SurvivorVEVO; легендарный гитарный рифф с первых секунд
+11.mp3	Верка Сердючка — Всё будет хорошо	https://www.youtube.com/watch?v=KRVhWPignvU	0:00–0:07	Верка Сердючка Все будет хорошо аудио	Официальный канал VERKA SERDUCHKA OFFICIAL; проверь, есть ли диалоговое интро в клипе
+12.mp3	Ray Parker Jr. — Ghostbusters	https://www.youtube.com/watch?v=TaV1r341wYk	0:00–0:07	Ray Parker Jr Ghostbusters Official HD Video	Официальный трек OST (Topic) — чище клипа, без посторонних шумов в начале; клип: https://www.youtube.com/watch?v=Fe93CLbHjxQ
+13.mp3	Stromae — Alors on danse	https://www.youtube.com/watch?v=VHoT4N43jK8	0:00–0:07	Stromae Alors on danse studio audio	Официальный клип StromaeVEVO; если в клипе есть короткий шум улицы в начале, сдвинь старт на пару секунд
+14.mp3	Rammstein — Du Hast	https://www.youtube.com/watch?v=KRRoQkkwuJE	0:00–0:07	Rammstein Du Hast studio audio	Официальное аудио (Rammstein - Topic) — сразу плотный бит/гитара; клип 4K: https://www.youtube.com/watch?v=W3q8Od5qJio
+15.mp3	Руки Вверх! — Крошка моя	https://www.youtube.com/watch?v=tO91c8vbT7A	0:00–0:07	Руки Вверх Крошка моя студийная запись аудио	Официальный клип (канал ДЖЕМ); проверь, нет ли интро без музыки перед битом
+16.mp3	Кино — Группа крови	https://www.youtube.com/watch?v=xtxjm7ciwmc	0:00–0:07	Кино Группа крови 1988 ремастер	Официальное аудио (Kino - Topic), альбом «Группа крови» (1988)
+17.mp3	Звери — Районы-кварталы	https://www.youtube.com/watch?v=1EozE3URh-8	0:00–0:07	Звери Районы-кварталы официальное аудио	Официальное студийное аудио (ZVERI - Topic), 2004 г.
+18.mp3	Ласковый май — Седая ночь	https://www.youtube.com/watch?v=MJMGAOR3NRo	0:00–0:07	Юрий Шатунов Седая ночь оригинал 1988	Студийное аудио (Ласковый Май - Topic); версия 2019: https://www.youtube.com/watch?v=dFlDm3QMbSc
+19.mp3	Dabro — Юность	https://www.youtube.com/watch?v=4LR_vzLebdA	0:00–0:07	Dabro Юность премьера песни аудио	Лучше резать из «премьеры песни» (без сюжетного интро клипа); клип: https://www.youtube.com/watch?v=aqsgyOhrRMY
+20.mp3	Валерий Меладзе — Салют, Вера	https://www.youtube.com/watch?v=SuY5Qr49s8I	0:00–0:07	Валерий Меладзе Салют Вера студийная версия	Официальное аудио (Valery Meladze - Topic); клип: https://www.youtube.com/watch?v=y0o4j1qnO6Y
+21.mp3	ABBA — Happy New Year	https://www.youtube.com/watch?v=3Uo0JAUWijM	0:00–0:07	ABBA Happy New Year studio audio 1980	Официальный клип AbbaVEVO; фортепианное вступление с первых секунд
+22.mp3	Pirates of the Caribbean — He's a Pirate (Klaus Badelt)	https://www.youtube.com/watch?v=BuYf0taXoNw	0:00–0:07	Klaus Badelt Hans Zimmer He's a Pirate OST	Официальное аудио OST (Klaus Badelt - Topic, 1:31)
+23.mp3	Henry Mancini — The Pink Panther Theme	https://www.youtube.com/watch?v=wDoDYEFIMas	0:00–0:07	Henry Mancini The Pink Panther Theme official audio	Официальное аудио HenryManciniVEVO; фирменный бас и саксофон с самого начала
+24.mp3	Бременские музыканты — Песня друзей (Ничего на свете лучше нету)	https://www.youtube.com/watch?v=x2VGBNjxDgk	0:00–0:07	Бременские музыканты Ничего на свете лучше нету аудио	Официальный канал Союзмультфильм (1969); стартует сразу бодро
+25.mp3	Queen — We Will Rock You	https://www.youtube.com/watch?v=-tJYN-eG1zk	0:00–0:07	Queen We Will Rock You studio audio	Официальный клип Queen Official; легендарный ритм «топ-топ-хлоп» с первых секунд
+bg.mp3	Фоновый рождественский джаз-микс (1 час) — Vince Guaraldi Trio / A Charlie Brown Christmas Jazz	https://www.youtube.com/watch?v=1Kr6TtaBaCU	0:00–1:00:01	Christmas Lofi Jazz 1 hour background music	Ровно 1 час уютного рождественского джаза; альтернатива (74 мин lo-fi): https://www.youtube.com/watch?v=ElHpCDO09J8
+
+					
+Раунд 4 (Видео - r4)					
+					
+Имя файла	Название и исполнитель / фильм	Прямая ссылка на YouTube	Точный таймкод старта и конца	Альтернативный запрос для поиска	Комментарий для ведущего (нужен ли звук в сцене)
+01.mp4	Один дома (1990) — ловушки Кевина (ведро с краской / утюг)	https://www.youtube.com/watch?v=ddXUQu9RC4U	Нужный 10–15 сек фрагмент внутри ролика (2:38) — проверить вручную	Home Alone 1990 paint cans scene русская озвучка	Звук желателен (музыка и крики комично усиливают сцену), но сцена отлично читается и без звука. Ролик на английском (Movieclips).
+02.mp4	Иван Васильевич меняет профессию (1973) — «Оставь меня, старушка, я в печали!»	https://www.youtube.com/watch?v=3EQgV6jjVq0	0:00–0:15 (весь ролик 0:21; короткая вырезка 0:06: https://www.youtube.com/watch?v=VVrRaXutKxI)	Иван Васильевич Оставь меня старушка я в печали	Звук ОБЯЗАТЕЛЕН — главная фишка именно в крылатой фразе!
+03.mp4	Бриллиантовая рука (1968) — «Чьёрт побьери!» (арбузная корка)	https://www.youtube.com/watch?v=gpOd-VuSKJc	Нужный 10–15 сек фрагмент внутри ролика (0:29) — проверить вручную	Бриллиантовая рука Черт побери сцена HD	Звук ОБЯЗАТЕЛЕН для кульминации с фразой «Чьёрт побьери!».
+04.mp4	Холодное сердце (2013) — первая встреча Анны и Олафа	https://www.youtube.com/watch?v=ak9IHqsZ-rI	Нужный 10–15 сек фрагмент внутри ролика (1:06) — проверить вручную	Холодное сердце Привет я Олаф люблю жаркие объятия	Звук желателен (знаменитая реплика Олафа в русском дубляже).
+05.mp4	Гарри Поттер и философский камень (2001) — «Не ЛевиосА, а ЛевиОса»	https://www.youtube.com/watch?v=_NXsPUpAA8A	Нужный 10–15 сек фрагмент внутри ролика (1:53) — проверить вручную	Вингардиум Левиоса Гарри Поттер отрывок	Звук ОБЯЗАТЕЛЕН — шутка и узнаваемость держатся на интонации Гермионы.
+06.mp4	Гринч — похититель Рождества (2000) — примеряет наряд / «What Would I Wear?»	https://www.youtube.com/watch?v=Ly0wV4H8Dtc	Нужный 10–15 сек фрагмент внутри ролика (1:52) — проверить вручную	Гринч похититель Рождества что мне надеть сцена на русском	Звук желателен (экспрессия Джима Керри). Найден ролик на английском; для русской озвучки лучше перепроверить вручную.
+07.mp4	Назад в будущее (1985) — DeLorean разгоняется до 88 миль/час	https://www.youtube.com/watch?v=HWoW-vX4HT8	0:10–0:25 (или 0:15–0:30, ролик 0:36) — проверить вручную	Back to the Future 88 mph DeLorean scene	Звук желателен (рёт двигатель, разряд и музыка), но сцена идеально угадывается и без звука по огненным следам.
+08.mp4	Титаник (1997) — Джек и Роза на носу корабля («I'm flying»)	https://www.youtube.com/watch?v=1YGfrGKK9Mo	Нужный 10–15 сек фрагмент внутри ролика (1:45) — проверить вручную	Titanic I'm flying official clip HD	Звук не обязателен (поза на носу корабля узнаваема за секунду), но музыка Джеймса Хорнера добавит эмоций.
+09.mp4	Мадагаскар (2005) — танцы лемуров под «I Like to Move It»	https://www.youtube.com/watch?v=ApuFuuCJc3s	Нужный 10–15 сек фрагмент внутри ролика (2:54) — проверить вручную	Madagascar I Like to Move It Король Джулиан	Звук очень желателен (зажигательный бит и голос короля Джулиана), но визуально тоже легко узнаётся.
+10.mp4	Матрица (1999) — Нео уклоняется от пуль на крыше	https://www.youtube.com/watch?v=yyjgaCqXkQY	0:00–0:15 (ролик 0:23, Warner Bros. Entertainment) — также полная сцена: https://www.youtube.com/watch?v=8DajVKAkL50	The Matrix Neo dodges bullets rooftop scene	Звук желателен (эффект замедления времени bullet-time и выстрелы), но кадр узнаваем и без звука.
+11.mp4	Операция «Ы» и другие приключения Шурика (1965) — «Тренируйся лучше на кошках!»	https://www.youtube.com/watch?v=T2wLjwezwd8	0:00–0:15 (ролик 0:20; альтернатива 0:29: https://www.youtube.com/watch?v=KVOSsTOmPcw)	Операция Ы Тренируйся лучше на кошках	Звук ОБЯЗАТЕЛЕН — это разговорная комедийная сцена.
+12.mp4	Пираты Карибского моря: Проклятие Чёрной жемчужины (2003) — Джек Воробей сходит с тонущей мачты на пирс	https://www.youtube.com/watch?v=sqAohbZ6M4M	0:00–0:15 (ролик 0:18; расширенный вариант 1:47: https://www.youtube.com/watch?v=LkWQvzrv6gI)	Jack Sparrow sinking boat entrance dock	Звук не обязателен (легендарный немой проход и сход на пирс), но тема из саундтрека усилит эффект.

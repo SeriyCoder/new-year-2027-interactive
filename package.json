@@ -1,0 +1,12 @@
+{
+  "name": "new-year-2027-interactive",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test:offline": "playwright test"
+  },
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
+  }
+}
