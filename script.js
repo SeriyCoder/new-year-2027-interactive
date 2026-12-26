@@ -1,9 +1,14 @@
 const quizData = window.QUIZ_DATA;
+const localization = window.QUIZ_LOCALIZATION;
 
 if (!quizData || !Array.isArray(quizData.rounds) || quizData.rounds.length !== 5) {
   throw new Error('Quiz data must provide all five rounds before the quiz can start.');
 }
+if (!localization) {
+  throw new Error('Quiz localization must load before the quiz can start.');
+}
 
+const languageButtons = [...document.querySelectorAll('[data-language]')];
 const roundSelector = document.getElementById('round-selector');
 const roundList = document.getElementById('round-list');
 const questionScreen = document.getElementById('question-screen');
@@ -50,7 +55,10 @@ const backgroundMusicStatus = document.getElementById('background-music-status')
 const TILE_ROUND_IDS = [1, 3];
 const MOSAIC_ROUND_ID = 3;
 const FIRST_TILE_FADE_MS = 600;
+const BACKGROUND_MUSIC_PATH = 'media/r2/bg.mp3';
 
+let language;
+let ui;
 let selectedRound = null;
 let questionIndex = 0;
 let hintVisible = false;
@@ -58,6 +66,7 @@ let answerVisible = false;
 let activeQuestion = null;
 let activeQuestionMedia = null;
 let activeMediaRecord = null;
+let mediaFallbackMessage = 'fileUnavailable';
 let mediaGeneration = 0;
 let backgroundMusicMuted = false;
 let backgroundMusicFailed = false;
@@ -68,27 +77,93 @@ let questionTimerStartedAt = null;
 let questionTimerDurationSeconds = 40;
 let questionTimerRemainingSeconds = questionTimerDurationSeconds;
 let questionTimerExpired = false;
+let questionTimerMessage = null;
 let tileOrder = revealTiles.map((_, index) => index);
 let tileAnimationFrame = null;
 
-for (const round of quizData.rounds) {
+const hebrewText = new Map();
+const roundButtons = quizData.rounds.map((round) => {
+  const translation = localization.hebrewRounds[round.id];
+  if (!translation || translation.questions.length !== round.questions.length) {
+    throw new Error(`Hebrew translation does not match round ${round.id}.`);
+  }
+  hebrewText.set(round, translation);
+  for (const [index, question] of round.questions.entries()) {
+    const text = translation.questions[index];
+    hebrewText.set(question, text);
+    const answerMedia = question.answerImage || question.answerVideo;
+    if (answerMedia) {
+      if (!text.answerMediaDescription) {
+        throw new Error(`Missing Hebrew media description for round ${round.id}, question ${question.position}.`);
+      }
+      hebrewText.set(answerMedia, { mediaDescription: text.answerMediaDescription });
+    }
+  }
+
   const listItem = document.createElement('li');
   const button = document.createElement('button');
   button.type = 'button';
-  button.textContent = round.title;
   button.addEventListener('click', () => startRound(round));
   listItem.append(button);
   roundList.append(listItem);
+  return button;
+});
+
+function localizedText(record) {
+  return language === 'he' ? hebrewText.get(record) : record;
+}
+
+function setLanguage(nextLanguage) {
+  if (nextLanguage === language) {
+    return;
+  }
+  language = nextLanguage;
+  ui = localization.ui[language];
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === 'he' ? 'rtl' : 'ltr';
+  document.title = ui.pageTitle;
+  for (const button of languageButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.language === language));
+  }
+  for (const element of document.querySelectorAll('[data-i18n]')) {
+    element.textContent = ui[element.dataset.i18n];
+  }
+  for (const element of document.querySelectorAll('[data-i18n-label]')) {
+    element.setAttribute('aria-label', ui[element.dataset.i18nLabel]);
+  }
+  originalLink.title = ui.originalTooltip;
+  for (const option of timerDurationSelect.options) {
+    option.textContent = ui.seconds(option.value);
+  }
+  quizData.rounds.forEach((round, index) => {
+    roundButtons[index].textContent = localizedText(round).title;
+  });
+
+  renderTimerStatus();
+  renderMediaText();
+  renderBackgroundMusicButton();
+  renderBackgroundMusicPosition();
+  if (backgroundMusicFailed) {
+    backgroundMusicStatus.textContent = ui.musicUnavailable(BACKGROUND_MUSIC_PATH);
+  }
+  renderFullscreenButton();
+  fullscreenGuidance.textContent = ui.fullscreenGuidance;
+  if (selectedRound) {
+    renderQuestionText();
+  }
+}
+
+function renderQuestionText() {
+  const question = localizedText(selectedRound.questions[questionIndex]);
+  roundLabel.textContent = ui.roundLabel(selectedRound.id, localizedText(selectedRound).title);
+  questionPrompt.textContent = question.prompt;
+  questionCounter.textContent = ui.questionCounter(questionIndex + 1, selectedRound.questions.length);
+  hintText.textContent = question.hint;
+  answerText.textContent = question.answer;
 }
 
 function renderQuestion() {
-  const question = selectedRound.questions[questionIndex];
-
-  roundLabel.textContent = `Раунд ${selectedRound.id}: ${selectedRound.title}`;
-  questionPrompt.textContent = question.prompt;
-  questionCounter.textContent = `Вопрос ${questionIndex + 1} из ${selectedRound.questions.length}`;
-  hintText.textContent = question.hint;
-  answerText.textContent = question.answer;
+  renderQuestionText();
   hintPanel.hidden = !hintVisible;
   answerPanel.hidden = !answerVisible;
   hintButton.setAttribute('aria-expanded', String(hintVisible));
@@ -97,8 +172,7 @@ function renderQuestion() {
   nextButton.disabled = questionIndex === selectedRound.questions.length - 1;
   questionTimerPanel.hidden = !roundUsesTimer();
   fullscreenGuidance.hidden = true;
-  fullscreenGuidance.textContent = '';
-  prepareQuestionMedia(question);
+  prepareQuestionMedia(selectedRound.questions[questionIndex]);
   renderRevealTiles();
 }
 
@@ -168,6 +242,11 @@ function renderQuestionTimer() {
   questionTimer.dataset.expired = String(questionTimerExpired);
 }
 
+function renderTimerStatus() {
+  questionTimerStatus.textContent = questionTimerMessage === null ? '' : ui[questionTimerMessage];
+  questionTimerStatus.hidden = questionTimerMessage === null;
+}
+
 function stopQuestionTimer() {
   if (questionTimerInterval !== null) {
     window.clearInterval(questionTimerInterval);
@@ -192,8 +271,8 @@ function updateQuestionTimer() {
     questionTimerExpired = true;
     timerDurationSelect.disabled = false;
     questionTimer.dataset.expired = 'true';
-    questionTimerStatus.textContent = 'Время вышло!';
-    questionTimerStatus.hidden = false;
+    questionTimerMessage = 'timerExpired';
+    renderTimerStatus();
     renderRevealTiles();
   }
 }
@@ -210,8 +289,8 @@ function startQuestionTimer() {
   questionTimerStartedAt = performance.now();
   questionTimerDeadline = questionTimerStartedAt + questionTimerDurationSeconds * 1000;
   timerDurationSelect.disabled = true;
-  questionTimerStatus.textContent = 'Таймер запущен';
-  questionTimerStatus.hidden = false;
+  questionTimerMessage = 'timerStarted';
+  renderTimerStatus();
   questionTimerInterval = window.setInterval(updateQuestionTimer, 250);
   shuffleTileOrder();
   stopTileAnimation();
@@ -227,8 +306,8 @@ function resetQuestionTimer(announce = false) {
   questionTimerExpired = false;
   timerDurationSelect.disabled = false;
   renderQuestionTimer();
-  questionTimerStatus.textContent = announce ? 'Таймер сброшен' : '';
-  questionTimerStatus.hidden = !announce;
+  questionTimerMessage = announce ? 'timerResetStatus' : null;
+  renderTimerStatus();
   renderRevealTiles();
 }
 
@@ -309,8 +388,25 @@ function stopQuestionMedia() {
   syncBackgroundMusic();
 }
 
+function renderMediaText() {
+  mediaFallbackTitle.textContent = ui[mediaFallbackMessage];
+  if (activeMediaRecord) {
+    const { mediaDescription } = localizedText(activeMediaRecord);
+    mediaFallbackDescription.textContent = mediaDescription;
+    if (activeQuestionMedia === questionImage) {
+      questionImage.alt = mediaDescription;
+    }
+  }
+}
+
+function setActiveMediaRecord(record) {
+  activeMediaRecord = record;
+  mediaFallbackPath.textContent = record.mediaPath;
+  renderMediaText();
+}
+
 function showQuestionMediaFallback(question, media, error) {
-  if (media !== activeQuestionMedia) {
+  if (media !== activeQuestionMedia || question !== activeMediaRecord) {
     return;
   }
 
@@ -323,11 +419,8 @@ function showQuestionMediaFallback(question, media, error) {
   }
   replayAudioButton.hidden = true;
   replayVideoButton.hidden = true;
-  mediaFallbackTitle.textContent = error
-    ? 'Браузер не смог воспроизвести этот файл.'
-    : 'Файл отсутствует, повреждён или не поддерживается.';
-  mediaFallbackPath.textContent = question.mediaPath;
-  mediaFallbackDescription.textContent = question.mediaDescription;
+  mediaFallbackMessage = error ? 'playbackFailed' : 'fileUnavailable';
+  renderMediaText();
   mediaFallback.hidden = false;
   syncBackgroundMusic();
 }
@@ -335,7 +428,7 @@ function showQuestionMediaFallback(question, media, error) {
 function showBackgroundMusicError() {
   backgroundMusicFailed = true;
   backgroundMusic.pause();
-  backgroundMusicStatus.textContent = 'Фоновая музыка недоступна: media/r2/bg.mp3';
+  backgroundMusicStatus.textContent = ui.musicUnavailable(BACKGROUND_MUSIC_PATH);
   backgroundMusicStatus.hidden = !roundUsesBackgroundMusic();
   syncBackgroundMusic();
 }
@@ -367,16 +460,19 @@ function questionClipPlaying() {
   return [questionAudio, questionVideo].some((media) => !media.paused && !media.ended);
 }
 
+function renderBackgroundMusicButton() {
+  const label = backgroundMusicMuted ? ui.unmuteMusic : ui.muteMusic;
+  backgroundMusicButton.setAttribute('aria-label', label);
+  backgroundMusicButton.title = label;
+}
+
 function syncBackgroundMusic() {
   const available = roundUsesBackgroundMusic();
   backgroundMusicControls.hidden = !available;
   backgroundMusicSeek.hidden = backgroundMusicFailed;
   backgroundMusicTime.hidden = backgroundMusicFailed;
   backgroundMusicButton.dataset.muted = String(backgroundMusicMuted);
-  backgroundMusicButton.setAttribute('aria-label', backgroundMusicMuted
-    ? 'Включить фоновую музыку'
-    : 'Выключить фоновую музыку');
-  backgroundMusicButton.title = backgroundMusicButton.getAttribute('aria-label');
+  renderBackgroundMusicButton();
   backgroundMusicStatus.hidden = !available || !backgroundMusicFailed;
 
   const shouldPlay = available && !backgroundMusicMuted && !backgroundMusicFailed && !questionClipPlaying();
@@ -391,7 +487,7 @@ function syncBackgroundMusic() {
     backgroundMusic.loop = true;
     backgroundMusic.onerror = showBackgroundMusicError;
     if (!backgroundMusic.getAttribute('src')) {
-      backgroundMusic.src = 'media/r2/bg.mp3';
+      backgroundMusic.src = BACKGROUND_MUSIC_PATH;
     }
     requestPlayback(backgroundMusic, showBackgroundMusicError);
   }
@@ -431,8 +527,10 @@ function renderBackgroundMusicPosition() {
     backgroundMusicSeek.value = String(Math.floor(backgroundMusic.currentTime || 0));
   }
   const position = backgroundMusicSeeking ? Number(backgroundMusicSeek.value) : backgroundMusic.currentTime;
-  backgroundMusicTime.textContent = `${formatClock(position)} / ${formatClock(duration)}`;
-  backgroundMusicSeek.setAttribute('aria-valuetext', `${formatClock(position)} из ${formatClock(duration)}`);
+  const positionLabel = formatClock(position);
+  const durationLabel = formatClock(duration);
+  backgroundMusicTime.textContent = `${positionLabel} / ${durationLabel}`;
+  backgroundMusicSeek.setAttribute('aria-valuetext', ui.musicPosition(positionLabel, durationLabel));
 }
 
 function seekBackgroundMusic() {
@@ -446,7 +544,7 @@ function seekBackgroundMusic() {
 function loadQuestionImage(illustration) {
   const generation = mediaGeneration;
   activeQuestionMedia = questionImage;
-  questionImage.alt = illustration.mediaDescription;
+  setActiveMediaRecord(illustration);
   questionImage.onerror = () => {
     if (generation === mediaGeneration) {
       showQuestionMediaFallback(illustration, questionImage);
@@ -465,8 +563,6 @@ function prepareQuestionMedia(question) {
   stopQuestionMedia();
   activeQuestion = question;
   const mediaType = question.mediaType || selectedRound.mediaType;
-  mediaFallbackPath.textContent = question.mediaPath;
-  mediaFallbackDescription.textContent = question.mediaDescription;
 
   if (mediaType === 'image') {
     loadQuestionImage(question);
@@ -478,7 +574,7 @@ function prepareQuestionMedia(question) {
   const media = isAudio ? questionAudio : questionVideo;
   const replayButton = isAudio ? replayAudioButton : replayVideoButton;
   activeQuestionMedia = media;
-  activeMediaRecord = question;
+  setActiveMediaRecord(question);
   media.onerror = () => {
     if (generation === mediaGeneration) {
       showQuestionMediaFallback(question, media);
@@ -514,9 +610,7 @@ function loadAnswerVideo(answerVideo) {
   if (!media.paused) {
     media.pause();
   }
-  activeMediaRecord = answerVideo;
-  mediaFallbackPath.textContent = answerVideo.mediaPath;
-  mediaFallbackDescription.textContent = answerVideo.mediaDescription;
+  setActiveMediaRecord(answerVideo);
   media.onerror = () => {
     if (generation === mediaGeneration) {
       showQuestionMediaFallback(answerVideo, media);
@@ -593,11 +687,10 @@ function isFullscreen() {
 }
 
 function renderFullscreenButton() {
-  fullscreenButton.textContent = isFullscreen() ? 'Выйти из полноэкранного режима' : 'Полноэкранный режим';
+  fullscreenButton.textContent = isFullscreen() ? ui.fullscreenExit : ui.fullscreen;
 }
 
 function showFullscreenGuidance() {
-  fullscreenGuidance.textContent = 'Браузер не разрешил полноэкранный режим. Нажмите F11 или откройте меню браузера. Нажмите F11 ещё раз, чтобы выйти.';
   fullscreenGuidance.hidden = false;
 }
 
@@ -644,6 +737,9 @@ function isMediaControlTarget(target) {
   return target instanceof Element && target.matches('audio[controls], video[controls]');
 }
 
+for (const button of languageButtons) {
+  button.addEventListener('click', () => setLanguage(button.dataset.language));
+}
 document.getElementById('return-button').addEventListener('click', returnToRounds);
 previousButton.addEventListener('click', () => enterQuestion(questionIndex - 1));
 nextButton.addEventListener('click', () => enterQuestion(questionIndex + 1));
@@ -681,12 +777,14 @@ document.addEventListener('keydown', (event) => {
   } else if (key === 'arrowleft') {
     event.preventDefault();
     enterQuestion(questionIndex - 1);
-  } else if (key === 'h') {
+  } else if (key === 'h' || event.code === 'KeyH') {
     toggleHint();
-  } else if (key === 'f') {
+  } else if (key === 'f' || event.code === 'KeyF') {
     toggleFullscreen();
   } else if (event.code === 'Space' && !isNativeActivationTarget(event.target)) {
     event.preventDefault();
     revealAnswer();
   }
 });
+
+setLanguage('ru');

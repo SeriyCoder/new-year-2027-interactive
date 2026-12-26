@@ -1,30 +1,95 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" dir="ltr">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Новый год 2027 — викторина</title>
     <link rel="stylesheet" href="style.css">
     <script src="data.js" defer></script>
+    <script src="localization.js" defer></script>
     <script src="script.js" defer></script>
   </head>
   <body>
     <main>
       <header class="site-header">
-        <h1>Новый год 2027</h1>
-        <p>Интерактивная викторина</p>
+        <div class="language-switch" role="group" data-i18n-label="language">
+          <button type="button" data-language="ru" lang="ru" dir="ltr" aria-pressed="true">
+            <svg viewBox="0 0 60 40" aria-hidden="true" focusable="false">
+              <path fill="#fff" d="M0 0h60v40H0z"></path>
+              <path fill="#0039a6" d="M0 13.33h60v26.67H0z"></path>
+              <path fill="#d52b1e" d="M0 26.67h60V40H0z"></path>
+            </svg>
+            Русский
+          </button>
+          <button type="button" data-language="he" lang="he" dir="rtl" aria-pressed="false">
+            <svg viewBox="0 0 60 40" aria-hidden="true" focusable="false">
+              <path fill="#fff" d="M0 0h60v40H0z"></path>
+              <path fill="#0038b8" d="M0 6h60v4H0zm0 24h60v4H0z"></path>
+              <path fill="none" stroke="#0038b8" stroke-width="1.4" d="m30 12 7 12H23zm0 16-7-12h14z"></path>
+            </svg>
+            עברית
+          </button>
+        </div>
+        <div class="site-heading">
+          <h1 data-i18n="title"></h1>
+          <p data-i18n="subtitle"></p>
+        </div>
       </header>
 
       <section id="round-selector" class="screen" aria-labelledby="rounds-heading">
-        <h2 id="rounds-heading" tabindex="-1">Выберите раунд</h2>
+        <h2 id="rounds-heading" tabindex="-1" data-i18n="chooseRound"></h2>
         <ol id="round-list" class="round-list"></ol>
+        <div class="online-quiz">
+          <!-- Regenerate the embedded QR code if the published address changes. -->
+          <a class="online-quiz-link" href="https://seriycoder.github.io/new-year-2027-interactive/" target="_blank" rel="noopener noreferrer" aria-describedby="online-quiz-notice">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" width="164" height="164" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+              <path fill="#fff" d="M0 0h41v41H0z"></path>
+              <path stroke="#000" d="
+                M4 4.5h7m1 0h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h1m2 0h7
+                M4 5.5h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h4m1 0h1m5 0h1
+                M4 6.5h1m1 0h3m1 0h1m4 0h5m3 0h1m2 0h1m3 0h1m1 0h3m1 0h1
+                M4 7.5h1m1 0h3m1 0h1m1 0h1m1 0h2m5 0h1m1 0h2m1 0h3m1 0h1m1 0h3m1 0h1
+                M4 8.5h1m1 0h3m1 0h1m2 0h2m2 0h1m2 0h2m1 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1
+                M4 9.5h1m5 0h1m5 0h1m1 0h3m1 0h5m1 0h1m1 0h1m5 0h1
+                M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7
+                M12 11.5h2m1 0h2m1 0h4m2 0h1m1 0h2
+                M4 12.5h1m1 0h2m1 0h3m3 0h1m2 0h5m2 0h1m1 0h2m1 0h1m2 0h1m1 0h2
+                M4 13.5h1m1 0h4m1 0h2m1 0h4m4 0h4m1 0h1m2 0h2m1 0h4
+                M4 14.5h1m1 0h3m1 0h4m3 0h1m2 0h3m3 0h3m1 0h4m1 0h2
+                M5 15.5h2m2 0h1m3 0h1m2 0h1m2 0h1m2 0h1m1 0h1m1 0h1m2 0h3m1 0h1
+                M4 16.5h2m3 0h2m1 0h2m1 0h2m1 0h1m1 0h3m3 0h3m3 0h2m1 0h2
+                M5 17.5h2m1 0h1m2 0h1m6 0h1m4 0h1m1 0h1m2 0h2m3 0h3
+                M4 18.5h1m2 0h2m1 0h1m1 0h2m1 0h1m1 0h1m5 0h1m1 0h1m2 0h1m1 0h4
+                M6 19.5h1m1 0h2m3 0h2m1 0h1m1 0h2m2 0h1m1 0h3m2 0h2m1 0h3
+                M7 20.5h1m2 0h1m1 0h3m2 0h1m4 0h1m1 0h3m2 0h2m1 0h3
+                M5 21.5h4m3 0h2m4 0h2m1 0h2m1 0h1m1 0h3m1 0h1m1 0h2m1 0h2
+                M5 22.5h1m4 0h3m2 0h1m1 0h1m1 0h3m3 0h2m1 0h1m2 0h2m1 0h1
+                M4 23.5h1m1 0h1m1 0h2m4 0h1m2 0h2m2 0h3m2 0h1m3 0h1m1 0h1m2 0h1
+                M4 24.5h1m1 0h2m2 0h1m2 0h2m3 0h3m3 0h2m3 0h1m3 0h2
+                M4 25.5h1m2 0h1m5 0h3m3 0h2m1 0h10m1 0h2m1 0h1
+                M6 26.5h2m1 0h2m1 0h1m6 0h1m1 0h2m3 0h3m1 0h1m1 0h1m2 0h2
+                M5 27.5h1m1 0h2m3 0h3m2 0h3m2 0h1m3 0h3m1 0h1m1 0h2m2 0h1
+                M4 28.5h1m2 0h1m1 0h2m3 0h5m2 0h1m4 0h1m1 0h5m2 0h1
+                M12 29.5h2m1 0h1m1 0h1m1 0h2m2 0h2m3 0h1m3 0h2m1 0h1
+                M4 30.5h7m1 0h2m3 0h1m2 0h4m1 0h4m1 0h1m1 0h1
+                M4 31.5h1m5 0h1m1 0h1m2 0h2m3 0h4m1 0h1m1 0h2m3 0h4
+                M4 32.5h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h4m1 0h9m1 0h3
+                M4 33.5h1m1 0h3m1 0h1m1 0h1m2 0h3m2 0h1m3 0h1m1 0h2m3 0h1m4 0h1
+                M4 34.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h6m1 0h5m1 0h2m1 0h2
+                M4 35.5h1m5 0h1m6 0h2m2 0h1m2 0h1m1 0h1m1 0h1m1 0h3m3 0h1
+                M4 36.5h7m1 0h7m1 0h2m1 0h3m3 0h2m1 0h3"></path>
+            </svg>
+            <span data-i18n="onlineQuizLink"></span>
+          </a>
+          <p id="online-quiz-notice" data-i18n="onlineQuizNotice"></p>
+        </div>
       </section>
 
       <section id="question-screen" class="screen question-screen" aria-labelledby="question-prompt" hidden>
-        <div id="background-music-controls" class="background-music-controls" hidden>
+        <div id="background-music-controls" class="background-music-controls" dir="ltr" hidden>
           <span id="background-music-time" class="background-music-time" aria-hidden="true">0:00 / 0:00</span>
-          <input id="background-music-seek" class="background-music-seek" type="range" min="0" max="0" step="1" value="0" aria-label="Перемотка фоновой музыки" disabled>
-          <button id="background-music-button" class="background-music-toggle" type="button" aria-label="Выключить фоновую музыку" title="Выключить фоновую музыку" data-muted="false">
+          <input id="background-music-seek" class="background-music-seek" type="range" min="0" max="0" step="1" value="0" data-i18n-label="seekMusic" disabled>
+          <button id="background-music-button" class="background-music-toggle" type="button" data-muted="false">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path class="speaker" d="M4 9h4l5-4v14l-5-4H4z"></path>
               <path class="sound-waves" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"></path>
@@ -36,32 +101,33 @@
         <h2 id="question-prompt" class="question-prompt" tabindex="-1" aria-live="polite"></h2>
         <div class="question-info-row">
           <p id="question-counter" class="question-counter" aria-live="polite"></p>
-          <section id="question-timer-panel" class="question-timer" aria-label="Таймер вопроса">
-            <p id="question-timer" class="question-timer-display" role="timer" aria-label="Осталось времени">0:40</p>
+          <section id="question-timer-panel" class="question-timer" data-i18n-label="timer">
+            <p id="question-timer" class="question-timer-display" role="timer" dir="ltr" data-i18n-label="remaining">0:40</p>
             <div class="timer-controls">
-              <button id="timer-start-button" type="button">Старт таймера</button>
-              <button id="timer-reset-button" type="button">Сброс таймера</button>
-              <label class="timer-duration">Время
+              <button id="timer-start-button" type="button" data-i18n="timerStart"></button>
+              <button id="timer-reset-button" type="button" data-i18n="timerReset"></button>
+              <div class="timer-duration">
+                <label for="timer-duration" data-i18n="duration"></label>
                 <select id="timer-duration">
-                  <option value="10">10 с</option>
-                  <option value="15">15 с</option>
-                  <option value="20">20 с</option>
-                  <option value="25">25 с</option>
-                  <option value="30">30 с</option>
-                  <option value="35">35 с</option>
-                  <option value="40" selected>40 с</option>
-                  <option value="45">45 с</option>
-                  <option value="50">50 с</option>
-                  <option value="55">55 с</option>
-                  <option value="60">60 с</option>
+                  <option value="10"></option>
+                  <option value="15"></option>
+                  <option value="20"></option>
+                  <option value="25"></option>
+                  <option value="30"></option>
+                  <option value="35"></option>
+                  <option value="40" selected></option>
+                  <option value="45"></option>
+                  <option value="50"></option>
+                  <option value="55"></option>
+                  <option value="60"></option>
                 </select>
-              </label>
+              </div>
             </div>
             <p id="question-timer-status" class="status-message timer-status" role="status" hidden></p>
           </section>
         </div>
 
-        <section class="media-region" aria-label="Материалы вопроса">
+        <section class="media-region" data-i18n-label="media">
           <div id="question-image-frame" class="question-image-frame" hidden>
             <img id="question-image" alt="" hidden>
             <div id="reveal-tiles" class="reveal-tiles" aria-hidden="true" hidden>
@@ -78,38 +144,38 @@
             </div>
           </div>
           <audio id="question-audio" controls preload="metadata" hidden></audio>
-          <button id="replay-audio-button" class="media-action" type="button" hidden>Повторить</button>
-          <a id="original-link" class="media-action" target="_blank" rel="noopener noreferrer" title="Откроется в новой вкладке или окне. Нужен интернет." hidden>Оригинал на YouTube</a>
+          <button id="replay-audio-button" class="media-action" type="button" data-i18n="replay" hidden></button>
+          <a id="original-link" class="media-action" target="_blank" rel="noopener noreferrer" data-i18n="original" hidden></a>
           <video id="question-video" controls preload="metadata" hidden></video>
-          <button id="replay-video-button" class="media-action" type="button" hidden>Повторить</button>
+          <button id="replay-video-button" class="media-action" type="button" data-i18n="replay" hidden></button>
           <section id="media-fallback" class="media-fallback" role="alert" hidden>
-            <p class="media-fallback-title">Файл отсутствует или не поддерживается.</p>
-            <p><strong>Путь:</strong> <span id="media-fallback-path"></span></p>
-            <p><strong>Описание:</strong> <span id="media-fallback-description"></span></p>
+            <p class="media-fallback-title"></p>
+            <p><strong data-i18n="path"></strong> <bdi id="media-fallback-path" dir="ltr"></bdi></p>
+            <p><strong data-i18n="description"></strong> <span id="media-fallback-description"></span></p>
           </section>
           <audio id="background-music" preload="none" hidden></audio>
           <p id="background-music-status" class="status-message" role="status" hidden></p>
         </section>
 
         <section id="hint-panel" class="reveal-panel" aria-labelledby="hint-heading" hidden>
-          <h3 id="hint-heading">Подсказка</h3>
+          <h3 id="hint-heading" data-i18n="hint"></h3>
           <p id="hint-text"></p>
         </section>
         <section id="answer-panel" class="reveal-panel answer-panel" aria-labelledby="answer-heading" hidden>
-          <h3 id="answer-heading">Ответ</h3>
+          <h3 id="answer-heading" data-i18n="answer"></h3>
           <p id="answer-text"></p>
         </section>
 
-        <nav class="question-controls" aria-label="Управление вопросом">
+        <nav class="question-controls" data-i18n-label="questionControls">
           <div class="navigation-controls">
-            <button id="return-button" type="button">Назад к раундам</button>
-            <button id="previous-button" type="button">Предыдущий вопрос</button>
-            <button id="next-button" type="button">Следующий вопрос</button>
+            <button id="return-button" type="button" data-i18n="returnToRounds"></button>
+            <button id="previous-button" type="button" data-i18n="previous"></button>
+            <button id="next-button" type="button" data-i18n="next"></button>
           </div>
           <div class="reveal-controls">
-            <button id="hint-button" type="button" aria-controls="hint-panel" aria-expanded="false">Подсказка</button>
-            <button id="answer-button" type="button" aria-controls="answer-panel" aria-expanded="false">Ответ</button>
-            <button id="fullscreen-button" type="button">Полноэкранный режим</button>
+            <button id="hint-button" type="button" aria-controls="hint-panel" aria-expanded="false" data-i18n="hint"></button>
+            <button id="answer-button" type="button" aria-controls="answer-panel" aria-expanded="false" data-i18n="answer"></button>
+            <button id="fullscreen-button" type="button"></button>
           </div>
         </nav>
         <p id="fullscreen-guidance" class="status-message" role="status" hidden></p>
