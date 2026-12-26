@@ -23,6 +23,10 @@ checks were retired without being performed and do not block RELEASE-01.
   (counts 10 / 21 / 7 / 10 / 3). The test-plan template row now says
   "all questions" instead of a fixed count.
 
+- CONTOUR-05 Verify at the next `/5-audit` that
+  [`/git-checkpoint`](../.github/skills/git-checkpoint/SKILL.md) still matches
+  the VS Code checkpoint workflow and separates development from site releases.
+
 ## DOC — Documentation
 
 - [ ] DOC-01 Reconcile the specification's repository-status statement with
@@ -152,6 +156,16 @@ checks were retired without being performed and do not block RELEASE-01.
     browser check verified Round 4 questions 1 and 10, the question 10 reveals,
     and video metadata; actual playback and the other changed slides were not
     checked on the live site. RELEASE-01 remains open for its remaining handoff.
+  2026-12-26 decision (supersedes the separate development repository above):
+  - The host chose to keep development on branch `dev` of the same public
+    repository. `dev` (commit `1f957bd`) was created on top of `main` with the
+    committed local project, including docs, tests, `idea.md` and
+    `media/r2/orig/`; it is publicly readable. `main` and the site are
+    unchanged (`22ea0ef`). `dev` keeps the published `media/r2/bg.mp3` because
+    the local file exceeds GitHub's 100 MiB limit.
+  - The old local `main` (`af81ff5`) shares no history with GitHub `main` and
+    has no upstream; new work continues on `dev`. Updating the site means a
+    separately approved merge of `dev` into `main`.
 
 ## LATER — Deferred, not in this version
 
