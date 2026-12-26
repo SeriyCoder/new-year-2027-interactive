@@ -181,6 +181,98 @@ async function installPerQuestionAudioReplacement(page) {
   }, { wavSource: wavDataUri });
 }
 
+test('plays all 51 Hebrew questions offline without media, using the original paths', async ({ page }) => {
+  test.setTimeout(60_000);
+  const errors = [];
+  const remoteRequests = [];
+  await installMissingMediaFixtures(page);
+  page.on('request', (request) => {
+    if (/^https?:/i.test(request.url())) remoteRequests.push(request.url());
+  });
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto(entryPoint);
+  await page.getByRole('button', { name: 'עברית', exact: true }).click({ timeout: 1_000 });
+
+  const { rounds } = await page.evaluate(() => window.QUIZ_DATA);
+  const hebrew = /[א-ת]/;
+  const cyrillic = /[А-Яа-яЁё]/;
+  const titles = ['זהו את הדמות', 'סבב מוזיקלי', 'היגיון וידע כללי', 'קטעי וידאו', 'סבב הגמר'];
+  let visited = 0;
+  for (const [index, round] of rounds.entries()) {
+    await page.getByRole('button', { name: titles[index], exact: true }).click();
+    for (const [position, question] of round.questions.entries()) {
+      await expect(page.locator('#question-counter')).toHaveText(`שאלה ${position + 1} מתוך ${round.questions.length}`);
+      await expect(page.locator('#question-prompt')).toHaveText(hebrew);
+      await expect(page.locator('#hint-panel')).toBeHidden();
+      await expect(page.locator('#answer-panel')).toBeHidden();
+      await expect(page.locator('#media-fallback-path')).toHaveText(question.mediaPath);
+      await expect(page.locator('#media-fallback-description')).toHaveText(hebrew);
+      await page.getByRole('button', { name: 'רמז', exact: true }).click();
+      await page.getByRole('button', { name: 'תשובה', exact: true }).click();
+      await expect(page.locator('#hint-text')).toBeVisible();
+      await expect(page.locator('#hint-text')).toHaveText(hebrew);
+      await expect(page.locator('#answer-text')).toBeVisible();
+      await expect(page.locator('#answer-text')).toHaveText(hebrew);
+      await expect(page.locator('#question-screen')).not.toHaveText(cyrillic, { useInnerText: true });
+
+      const answerMedia = question.answerImage || question.answerVideo;
+      if (answerMedia) {
+        await expect(page.getByRole('alert')).toBeVisible();
+        await expect(page.locator('#media-fallback-path')).toHaveText(answerMedia.mediaPath);
+        const description = question.answerImage
+          ? 'לוח השנה של 2027: בכל 12 החודשים קיים היום ה-28'
+          : 'המשך הסצנה: הנוצה של הרמיוני מתרוממת באוויר';
+        await expect(page.locator('#media-fallback-description')).toHaveText(description);
+        if (question.answerImage) {
+          await expect(page.locator('#question-image')).toHaveAttribute('alt', description);
+        }
+      }
+      if (round.id === 5 && question.position === 2) {
+        await expect(page.locator('#question-prompt')).toContainText('🦁 + 👑 + 🐗 + 🦡');
+        await expect(page.locator('#answer-text')).toHaveText('״מלך האריות״');
+      }
+
+      visited += 1;
+      if (position < round.questions.length - 1) {
+        await page.getByRole('button', { name: 'לשאלה הבאה' }).click();
+      }
+    }
+    await page.getByRole('button', { name: 'חזרה לסבבים' }).click();
+  }
+  expect(visited).toBe(51);
+  expect(errors).toEqual([]);
+  expect(remoteRequests).toEqual([]);
+});
+
+test('changing language keeps an active clip playing and translates a visible playback error', async ({ page }) => {
+  await installAudioFixtures(page, false);
+  await page.goto(entryPoint);
+  await page.getByRole('button', { name: roundTitles[1], exact: true }).click();
+  await page.getByRole('button', { name: 'Повторить', exact: true }).click();
+  const clip = page.locator('#question-audio');
+  await expect.poll(() => clip.evaluate((audio) => audio.currentTime)).toBeGreaterThan(0);
+
+  const hebrew = page.getByRole('button', { name: 'עברית', exact: true });
+  const russian = page.getByRole('button', { name: 'Русский', exact: true });
+  await hebrew.click({ timeout: 1_000 });
+  await expect(page.getByRole('link', { name: 'המקור ב-YouTube' })).toHaveAttribute('href',
+    'https://www.youtube.com/watch?v=yXQViqx6GMY');
+  expect(await clip.evaluate((audio) => audio.paused)).toBe(false);
+  expect(await clip.evaluate((audio) => audio.currentTime)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => window.__mediaPlayCalls)).toEqual(['question-audio']);
+  expect(await page.evaluate(() => window.__mediaPauseCalls)).toEqual([]);
+
+  await page.evaluate(() => { window.__rejectQuestionPlayback = true; });
+  await page.getByRole('button', { name: 'ניגון חוזר', exact: true }).click();
+  const fallback = page.getByRole('alert');
+  await expect(fallback).toContainText('הדפדפן לא הצליח לנגן את הקובץ.');
+  await expect(fallback).toContainText('media/r2/01.mp3');
+  await russian.click();
+  await expect(fallback).toContainText('Браузер не смог воспроизвести этот файл.');
+  await expect(fallback).toContainText('Первые 5 сек (колокольчики)');
+  expect(await page.evaluate(() => window.__mediaUnhandledRejections)).toEqual([]);
+});
+
 test('keeps all 51 questions reachable offline when every mapped asset is missing', async ({ page }) => {
   const remoteRequests = [];
   const pageErrors = [];

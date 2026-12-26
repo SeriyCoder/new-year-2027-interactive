@@ -12,7 +12,7 @@ const ROOT = path.resolve(__dirname, '..');
 const FIRST_PORT = 8000;
 const LAST_PORT = 8010;
 
-const ROOT_FILES = new Set(['/index.html', '/style.css', '/data.js', '/script.js']);
+const ROOT_FILES = new Set(['/index.html', '/style.css', '/data.js', '/localization.js', '/script.js']);
 const MEDIA_DIR = path.join(ROOT, 'media');
 
 const MIME = {

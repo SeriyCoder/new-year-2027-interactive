@@ -294,7 +294,7 @@ test('keeps question controls visible and usable with reduced motion at a TV-siz
   const question = await page.evaluate(() => window.QUIZ_DATA.rounds[0].questions[0]);
   const prompt = page.getByText(question.prompt, { exact: true });
   const hintButton = page.getByRole('button', { name: 'Подсказка' });
-  const controls = page.getByRole('button');
+  const controls = page.locator('#question-screen').getByRole('button');
   await expect(prompt).toBeVisible();
   await expect(controls).toHaveCount(9);
   const geometry = await page.evaluate(() => ({
@@ -316,7 +316,7 @@ test('keeps question controls visible and usable with reduced motion at a TV-siz
 
   const presentation = await page.evaluate((promptText) => {
     const prompt = [...document.querySelectorAll('*')].find((element) => element.textContent === promptText);
-    const button = document.querySelector('main button');
+    const button = document.querySelector('.question-controls button');
     const color = (element, property) => getComputedStyle(element)[property];
     const luminance = (channels) => channels.map((channel) => {
       const value = channel / 255;
